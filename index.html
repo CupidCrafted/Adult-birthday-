@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheers to the Celebration!</title>
+  <style>
+    /* ==========================================
+       🌿 BOTANICAL GARDEN COLOR PALETTE
+       ========================================== */
+    :root {
+      --BG-COLOR: #F4F7F5;       /* Soft mint/linen background */
+      --PRIMARY: #1C352D;        /* Deep, rich botanical forest green */
+      --ACCENT: #C89D7C;         /* Matte rose gold accent */
+      --CORAL-DARK: #DE6B48;     /* Warm coral for warnings */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      background-color: var(--BG-COLOR); 
+      color: var(--PRIMARY);
+      font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
+      text-align: center; 
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ==========================================
+       🌸 THICK FLOWER GATE IMMERSIVE OVERLAY
+       ========================================== */
+    #garden-gate {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      display: flex;
+    }
+
+    /* Left and Right moving doors */
+    .gate-door {
+      width: 50%;
+      height: 100%;
+      background-color: var(--PRIMARY); /* Thick, solid deep green */
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .gate-left { border-right: 1px solid var(--ACCENT); }
+    .gate-right { border-left: 1px solid var(--ACCENT); }
+
+    /* Filling the screen with thick flowers */
+    .flower-grid {
+      font-size: 2.5rem;
+      line-height: 1.6;
+      opacity: 0.85;
+      user-select: none;
+      padding: 20px;
+    }
+
+    /* The Center Invitation Button */
+    .gate-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffffff;
+      color: var(--PRIMARY);
+      border: 2px solid var(--ACCENT);
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: sans-serif;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 10000;
+      transition: all 0.3s ease;
+    }
+
+    /* CSS Class to smoothly throw open the doors */
+    .gates-open .gate-left { transform: translateX(-100%); }
+    .gates-open .gate-right { transform: translateX(100%); }
+    .gates-open .gate-button { opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.8); }
+
+    /* ==========================================
+       📦 MAIN INVITATION CONTAINER
+       ========================================== */
+    .container {
+      max-width: 450px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px 25px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(28, 53, 45, 0.06);
+      border: 1px solid rgba(200, 157, 124, 0.2);
+    }
+
+    h1 { font-size: 2.2rem; font-weight: 400; letter-spacing: 2px; margin-bottom: 10px; }
+    h2 { font-size: 1.4rem; font-weight: 300; color: var(--ACCENT); margin-bottom: 25px; }
+    p { font-size: 1.05rem; line-height: 1.6; font-family: sans-serif; color: #444; margin-bottom: 20px; }
+
+    .stage { display: none; }
+    .active { display: block; animation: fadeIn 0.8s ease-in-out; }
+
+    input, textarea { 
+      display: block; 
+      margin: 15px auto; 
+      padding: 14px; 
+      width: 100%; 
+      font-size: 1rem;
+      font-family: sans-serif;
+      border: 1px solid #ccc; 
+      border-radius: 6px; 
+      background: #fafafa;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ACCENT);
+      background: #ffffff;
+    }
+
+    button.form-btn { 
+      display: block;
+      width: 100%;
+      padding: 15px; 
+      font-size: 1.1rem;
+      font-family: sans-serif;
+      letter-spacing: 1px;
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      transition: background 0.3s;
+      margin-top: 10px;
+    }
+    .btn-primary { background: var(--PRIMARY); color: white; }
+    .btn-secondary { background: transparent; color: #666; border: 1px solid #ddd; margin-top: 15px; }
+
+    .error { color: var(--CORAL-DARK); font-size: 13px; font-family: sans-serif; text-align: left; margin-top: -10px; margin-bottom: 10px; visibility: hidden; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌸 IMMERSIVE FULL-SCREEN OVERLAY -->
+  <div id="garden-gate">
+    <button class="gate-button" onclick="openGates()">OPEN INVITATION</button>
+    
+    <!-- Left Screen Wall with Thick Flowers -->
+    <div class="gate-door gate-left">
+      <div class="flower-grid">🌸 🌹 🌺<br>🌿 🌸 🌿<br>🌹 🌺 🌸<br>🌸 🌿 🌹</div>
+    </div>
+    <!-- Right Screen Wall with Thick Flowers -->
+    <div class="gate-door gate-right">
+      <div class="flower-grid">🌺 🌹 🌸<br>🌿 🌸 🌿<br>🌸 🌺 🌹<br>🌹 🌿 🌸</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- STAGE 1: THE WELCOME CARD -->
+    <div id="stage-welcome" class="stage active">
+      <span style="font-size: 2rem;">🌿</span>
+      <h1>Cheers to 30 Years!</h1>
+      <h2>An Evening in the Garden</h2>
+      <p>We are popping the champagne to honor Alex's milestone birthday. Good music, fine wine, and beautiful botanical surroundings await.</p>
+      <button class="form-btn btn-primary" onclick="goToStage('rsvp')">Let's RSVP</button>
+    </div>
+
+    <!-- STAGE 2: THE FORM DETAILS -->
+    <div id="stage-rsvp" class="stage">
+      <h1>Kindly Reply</h1>
+      <p>Please let us know your plans by October 12th.</p>
+      
+      <input type="text" id="guest-names" placeholder="Your Full Name(s)">
+      <div id="error-names" class="error">Please enter your name</div>
+
+      <textarea id="dietary-input" rows="2" placeholder="Any dietary restrictions or allergies? (Leave blank if none)"></textarea>
+      <input type="text" id="drink-song-input" placeholder="Favorite drink or song request!">
+
+      <button class="form-btn btn-primary" onclick="submitForm(true)">Accept with Pleasure</button>
+      <button class="form-btn btn-secondary" onclick="submitForm(false)">Decline with Regret</button>
+    </div>
+
+    <!-- STAGE 3: THE CONFIRMATION SCREEN -->
+    <div id="stage-confirmed" class="stage">
+      <h1 id="confirmed-emoji" style="font-size: 3rem; margin-bottom: 15px;">🥂</h1>
+      <h2 id="confirmed-title">Processing...</h2>
+      <p id="confirmed-desc">Please hold on while we register your reply.</p>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // ⚙️ CLIENT CONFIGURATION ZONE (PASTE GOOGLE KEYS HERE)
+    // ==========================================
+    const GOOGLE_FORM_ID = "YOUR_ADULT_BIRTHDAY_FORM_ID_HERE"; 
+    
+    const ID_ATTENDING = "entry.YOUR_ATTENDING_ID"; 
+    const ID_NAMES     = "entry.YOUR_NAMES_ID"; 
+    const ID_DIETARY   = "entry.YOUR_DIETARY_ID"; 
+    const ID_DRINKSONG = "entry.YOUR_DRINK_OR_SONG_ID"; 
+
+    // Function to slide the flower gates open away to the sides
+    function openGates() {
+      document.getElementById('garden-gate').classList.add('gates-open');
+      // Completely remove it from layout after animation completes so it doesn't block tapping
+      setTimeout(() => {
+        document.getElementById('garden-gate').style.display = 'none';
+      }, 1200);
+    }
+
+    function goToStage(stageId) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById(`stage-${stageId}`).classList.add('active');
+    }
+
+    async function submitForm(attendingStatus) {
+      const namesInput = document.getElementById('guest-names');
+      const errorMsg = document.getElementById('error-names');
+
+      if (attendingStatus && !namesInput.value.trim()) {
+        namesInput.style.borderColor = "var(--CORAL-DARK)";
+        errorMsg.style.visibility = "visible";
+        return;
+      }
+
+      const submissionUrl = `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`;
+      const formData = new FormData();
+
+      if (attendingStatus) {
+        formData.append(ID_ATTENDING, "Yes, let's celebrate!"); 
+        formData.append(ID_NAMES, namesInput.value.trim());
+        formData.append(ID_DIETARY, document.getElementById('dietary-input').value.trim() || "None");
+        formData.append(ID_DRINKSONG, document.getElementById('drink-song-input').value.trim() || "None");
+      } else {
+        formData.append(ID_ATTENDING, "Sorry, can't make it"); 
+        formData.append(ID_NAMES, namesInput.value.trim() || "Declined Guest");
+        formData.append(ID_DIETARY, "N/A");
+        formData.append(ID_DRINKSONG, "N/A");
+      }
+
+      if (attendingStatus) {
+        document.getElementById('confirmed-emoji').innerText = "🥂";
+        document.getElementById('confirmed-title').innerText = "Cheers, you're on the list!";
+        document.getElementById('confirmed-desc').innerText = "We can't wait to see you in the garden!";
+      } else {
+        document.getElementById('confirmed-emoji').innerText = "💌";
+        document.getElementById('confirmed-title').innerText = "Thank you for letting us know.";
+        document.getElementById('confirmed-desc').innerText = "You will be missed, but the host has been notified.";
+      }
+      goToStage('confirmed');
+
+      try {
+        await fetch(submissionUrl, {
+          method: "POST",
+          mode: "no-cors", 
+          body: formData
+        });
+      } catch (error) {
+        console.log("Transmission error recorded.", error);
+      }
+    }
+  </script>
+</body>
+</html>
